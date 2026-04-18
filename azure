@@ -1,0 +1,438 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sapphire Homes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #fafafa;
+    --gray-100: #f4f4f2;
+    --gray-200: #e8e6e1;
+    --gray-400: #b0ada6;
+    --gray-600: #6b6862;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3.5rem;
+    background: rgba(250,250,250,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .nav-logo-wrap { display: flex; align-items: center; gap: 0.65rem; }
+  .nav-logo-gem {
+    width: 18px; height: 18px;
+    background: var(--black);
+    clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%);
+    flex-shrink: 0;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase; text-decoration: none; color: var(--gray-600); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--black); }
+  .nav-cta { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.6rem 1.4rem; border: 1px solid var(--black); color: var(--black); background: transparent; cursor: pointer; transition: all 0.25s; font-family: var(--sans); }
+  .nav-cta:hover { background: var(--black); color: var(--white); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3.5rem; background: var(--white); }
+  .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gray-400); }
+  .hero-title { font-family: var(--serif); font-size: clamp(2.8rem, 4vw, 4.6rem); font-weight: 300; line-height: 1.08; margin-bottom: 2rem; }
+  .hero-title em { font-style: italic; }
+  .hero-subtitle { font-size: 0.88rem; line-height: 1.85; color: var(--gray-600); max-width: 400px; margin-bottom: 0.85rem; font-weight: 300; }
+  .hero-tagline { font-family: var(--serif); font-size: 1rem; font-style: italic; color: var(--gray-600); margin-bottom: 2.75rem; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary { padding: 0.9rem 2.2rem; background: var(--black); color: var(--white); font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.78; }
+  .btn-secondary { padding: 0.9rem 2.2rem; background: transparent; color: var(--black); font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--gray-200); cursor: pointer; transition: border-color 0.22s; }
+  .btn-secondary:hover { border-color: var(--black); }
+  .btn-ghost { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-600); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; background: none; border: none; font-family: var(--sans); transition: color 0.2s; }
+  .btn-ghost:hover { color: var(--black); }
+  .hero-right { position: relative; overflow: hidden; background: var(--gray-100); }
+  .hero-img-bg {
+    width: 100%; height: 100%; min-height: 520px;
+    background: linear-gradient(145deg, #dddbd7 0%, #c8c5be 45%, #b8b5ae 100%);
+    display: flex; align-items: flex-end; padding: 2.5rem; position: relative;
+  }
+  .hero-gem-deco {
+    position: absolute; top: 2.5rem; right: 2.5rem;
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.2);
+    clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%);
+  }
+  .hero-badge { background: rgba(250,250,250,0.93); padding: 1.25rem 1.75rem; display: inline-block; backdrop-filter: blur(8px); position: relative; z-index: 1; }
+  .hero-badge-main { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; display: block; margin-bottom: 0.25rem; line-height: 1.5; }
+  .hero-badge-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-600); }
+
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); }
+  .stat-item { padding: 2.25rem 1.75rem; text-align: center; border-right: 1px solid var(--gray-200); }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; display: block; margin-bottom: 0.35rem; color: var(--black); }
+  .stat-label { font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-600); }
+
+  .section { padding: 6rem 3.5rem; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3.5rem; }
+  .section-eyebrow { font-size: 0.63rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.55rem; }
+  .section-eyebrow::before { content: ''; display: inline-block; width: 18px; height: 1px; background: var(--gray-400); }
+  .section-title { font-family: var(--serif); font-size: clamp(1.8rem, 2.8vw, 2.7rem); font-weight: 300; line-height: 1.1; }
+  .section-title em { font-style: italic; }
+  .section-link { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-600); text-decoration: none; border-bottom: 1px solid var(--gray-400); padding-bottom: 2px; white-space: nowrap; transition: all 0.2s; }
+  .section-link:hover { color: var(--black); border-color: var(--black); }
+
+  .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--gray-200); }
+  .video-card { background: var(--white); overflow: hidden; cursor: pointer; }
+  .video-thumb { height: 210px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .video-card:hover .video-thumb { transform: scale(1.03); }
+  .video-bg { position: absolute; inset: 0; }
+  .video-bg-a { background: linear-gradient(155deg, #d5d2cc 0%, #b8b5ae 100%); }
+  .video-bg-b { background: linear-gradient(155deg, #dddbd7 0%, #c2bfb8 100%); }
+  .video-bg-c { background: linear-gradient(155deg, #cac7c1 0%, #adaaa3 100%); }
+  .play-btn { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; background: rgba(250,250,250,0.92); display: flex; align-items: center; justify-content: center; transition: transform 0.2s, background 0.2s; }
+  .video-card:hover .play-btn { transform: scale(1.1); background: white; }
+  .play-icon { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid var(--black); margin-left: 3px; }
+  .video-tag { position: absolute; top: 1rem; left: 1rem; z-index: 1; background: var(--black); color: var(--white); font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.3rem 0.7rem; }
+  .video-duration { position: absolute; bottom: 0.85rem; right: 0.85rem; z-index: 1; background: rgba(0,0,0,0.5); color: white; font-size: 0.65rem; padding: 0.2rem 0.5rem; letter-spacing: 0.05em; }
+  .video-info { padding: 1.35rem 1.5rem; }
+  .video-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .video-location { font-size: 0.7rem; color: var(--gray-600); letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+  .video-meta { display: flex; gap: 1rem; align-items: center; border-top: 1px solid var(--gray-200); padding-top: 0.85rem; }
+  .video-type { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-600); }
+  .video-sep { width: 1px; height: 12px; background: var(--gray-200); }
+  .video-price { font-family: var(--serif); font-size: 0.95rem; }
+
+  .services-section { padding: 6rem 3.5rem; background: var(--gray-100); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--gray-200); margin-top: 3.5rem; }
+  .service-card { background: var(--white); padding: 2.5rem 2rem; cursor: pointer; transition: background 0.25s; }
+  .service-card:hover { background: var(--gray-100); }
+  .service-num { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--black); opacity: 0.18; margin-bottom: 1.25rem; display: block; }
+  .service-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; margin-bottom: 0.75rem; }
+  .service-desc { font-size: 0.8rem; line-height: 1.8; color: var(--gray-600); font-weight: 300; margin-bottom: 1.5rem; }
+  .service-arrow { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-600); }
+
+  .financial-section { padding: 6rem 3.5rem; background: var(--black); color: var(--white); }
+  .financial-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .financial-section .section-eyebrow { color: var(--gray-400); }
+  .financial-section .section-eyebrow::before { background: var(--gray-600); }
+  .financial-section .section-title { color: var(--white); }
+  .financial-divider { width: 40px; height: 1px; background: var(--gray-600); margin: 1.75rem 0; }
+  .financial-desc { font-size: 0.86rem; line-height: 1.88; color: var(--gray-400); font-weight: 300; margin-bottom: 2.5rem; }
+  .financial-btn { padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.3); color: var(--white); font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; background: transparent; cursor: pointer; transition: all 0.25s; }
+  .financial-btn:hover { background: var(--white); color: var(--black); }
+  .financial-features { display: flex; flex-direction: column; }
+  .financial-feature { padding: 1.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: 2.5rem 1fr; gap: 1.25rem; align-items: start; }
+  .financial-feature:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+  .feature-num { font-family: var(--serif); font-size: 0.9rem; color: var(--gray-600); padding-top: 2px; }
+  .feature-title { font-size: 0.83rem; letter-spacing: 0.06em; margin-bottom: 0.35rem; font-weight: 400; }
+  .feature-desc { font-size: 0.76rem; color: var(--gray-400); line-height: 1.72; font-weight: 300; }
+
+  .about-section { padding: 6rem 3.5rem; background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+  .about-img-wrap { height: 520px; position: relative; background: linear-gradient(165deg, #dddbd7 0%, #b8b5ae 100%); overflow: hidden; }
+  .about-gem-deco { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 110px; height: 110px; background: rgba(255,255,255,0.1); clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%); }
+  .about-img-overlay { position: absolute; bottom: 2rem; left: 2rem; right: 2rem; padding: 1.4rem 1.65rem; background: rgba(250,250,250,0.93); backdrop-filter: blur(8px); }
+  .about-img-quote { font-family: var(--serif); font-size: 0.98rem; font-style: italic; line-height: 1.62; color: var(--black); margin-bottom: 0.65rem; }
+  .about-img-attr { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-600); }
+  .about-content { padding: 1.5rem 0; }
+  .about-text { font-size: 0.86rem; line-height: 1.92; color: var(--gray-600); font-weight: 300; margin-bottom: 1.4rem; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--gray-200); margin-top: 2.25rem; }
+  .about-value { background: var(--white); padding: 1.4rem; transition: background 0.2s; }
+  .about-value:hover { background: var(--gray-100); }
+  .about-value-title { font-family: var(--serif); font-size: 1rem; margin-bottom: 0.35rem; }
+  .about-value-text { font-size: 0.73rem; color: var(--gray-600); line-height: 1.7; }
+
+  .contact-section { padding: 6rem 3.5rem; background: var(--gray-100); }
+  .contact-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .contact-inner .section-eyebrow { justify-content: center; margin-bottom: 0.65rem; }
+  .contact-inner .section-eyebrow::before { display: none; }
+  .contact-inner .section-title { margin-bottom: 1rem; }
+  .contact-desc { font-size: 0.86rem; line-height: 1.82; color: var(--gray-600); font-weight: 300; margin-bottom: 3rem; }
+  .contact-form { text-align: left; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 1px; background: var(--gray-200); }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-field { background: var(--white); }
+  .form-field input, .form-field textarea, .form-field select { width: 100%; padding: 1.15rem 1.4rem; border: none; outline: none; font-family: var(--sans); font-size: 0.8rem; font-weight: 300; color: var(--black); background: transparent; resize: none; transition: background 0.2s; }
+  .form-field:focus-within { background: var(--gray-100); }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: var(--gray-400); }
+  .form-field textarea { height: 120px; }
+  .form-field select { color: var(--gray-600); appearance: none; cursor: pointer; }
+  .form-submit { margin-top: 2rem; text-align: center; }
+  .form-submit button { padding: 1rem 3.5rem; background: var(--black); color: var(--white); font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; border: none; cursor: pointer; transition: opacity 0.2s; }
+  .form-submit button:hover { opacity: 0.78; }
+
+  footer { padding: 3rem 3.5rem; border-top: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: var(--white); }
+  .footer-logo-wrap { display: flex; align-items: center; gap: 0.55rem; }
+  .footer-gem { width: 15px; height: 15px; background: var(--black); clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 20% 100%, 0% 35%); }
+  .footer-logo { font-family: var(--serif); font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .footer-links { display: flex; gap: 1.75rem; list-style: none; }
+  .footer-links a { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-600); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--black); }
+  .footer-copy { font-size: 0.62rem; color: var(--gray-400); letter-spacing: 0.05em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.65s ease both 0.1s; }
+  .hero-title { animation: fadeUp 0.75s ease both 0.22s; }
+  .hero-subtitle { animation: fadeUp 0.75s ease both 0.36s; }
+  .hero-tagline { animation: fadeUp 0.75s ease both 0.46s; }
+  .hero-actions { animation: fadeUp 0.75s ease both 0.58s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo-wrap">
+    <div class="nav-logo-gem"></div>
+    <span class="nav-logo">Sapphire Homes</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#tours">Video Tours</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#financial">Loans & More</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Cash Offer</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New York Metro · Co-ops · Single Family · Luxury</p>
+    <h1 class="hero-title">Real estate doesn't<br>have to be <em>complicated.</em></h1>
+    <p class="hero-subtitle">We help first-time buyers get into homes with the right programs, help sellers move smoothly and profitably, and work with investors looking to build long-term value.</p>
+    <p class="hero-tagline">Your Goals. Your Timeline. Your Move.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">Watch Video Tours</button>
+      <button class="btn-secondary">Get a Cash Offer</button>
+      <button class="btn-ghost">Learn More →</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg">
+      <div class="hero-gem-deco"></div>
+      <div class="hero-badge">
+        <span class="hero-badge-main">Whether it's an emergency,<br>an upgrade, or your next chapter —</span>
+        <span class="hero-badge-label">We've got you.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-number">Fast</span><span class="stat-label">Cash offers available</span></div>
+  <div class="stat-item"><span class="stat-number">All</span><span class="stat-label">Property types covered</span></div>
+  <div class="stat-item"><span class="stat-number">Clear</span><span class="stat-label">Guidance every step</span></div>
+  <div class="stat-item"><span class="stat-number">Your</span><span class="stat-label">Goals drive everything</span></div>
+</div>
+
+<section class="section" id="tours">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">Video Tours</p>
+      <h2 class="section-title">See homes <em>come alive</em></h2>
+    </div>
+    <a href="https://sites.google.com/view/sapphire-co/video-tours" class="section-link">View all tours →</a>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-bg video-bg-a"></div>
+        <span class="video-tag">Co-op</span>
+        <span class="video-duration">4:32</span>
+        <div class="play-btn"><div class="play-icon"></div></div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Upper West Side Classic 4BR</p>
+        <p class="video-location">Manhattan, New York</p>
+        <div class="video-meta">
+          <span class="video-type">Pre-war Co-op</span>
+          <div class="video-sep"></div>
+          <span class="video-price">$1,850,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-bg video-bg-b"></div>
+        <span class="video-tag">Single Family</span>
+        <span class="video-duration">6:15</span>
+        <div class="play-btn"><div class="play-icon"></div></div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Renovated Colonial with Yard</p>
+        <p class="video-location">Queens Village, Queens</p>
+        <div class="video-meta">
+          <span class="video-type">Single Family</span>
+          <div class="video-sep"></div>
+          <span class="video-price">$975,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="video-bg video-bg-c"></div>
+        <span class="video-tag">Luxury</span>
+        <span class="video-duration">8:04</span>
+        <div class="play-btn"><div class="play-icon"></div></div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Penthouse with City Views</p>
+        <p class="video-location">Downtown Brooklyn</p>
+        <div class="video-meta">
+          <span class="video-type">Luxury Condo</span>
+          <div class="video-sep"></div>
+          <span class="video-price">$3,400,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow">What We Do</p>
+      <h2 class="section-title">Simple. <em>Straightforward.</em></h2>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <p class="service-title">Buying a Home</p>
+      <p class="service-desc">First-time buyer? We know the programs, the paperwork, and the neighborhoods. We'll get you in the door — and make sure it's the right one.</p>
+      <span class="service-arrow">Explore →</span>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <p class="service-title">Selling Your Home</p>
+      <p class="service-desc">From fast cash offers to open-market listings designed to attract the highest net profit — we move at your pace, on your terms.</p>
+      <span class="service-arrow">Learn more →</span>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <p class="service-title">Investing in Property</p>
+      <p class="service-desc">Building long-term value through smart acquisitions. We help investors identify opportunities and execute with precision.</p>
+      <span class="service-arrow">Get started →</span>
+    </div>
+  </div>
+</section>
+
+<section class="financial-section" id="financial">
+  <div class="financial-inner">
+    <div>
+      <p class="section-eyebrow">Loans & More</p>
+      <h2 class="section-title" style="color:white;">Clear guidance on<br><em>home financing</em></h2>
+      <div class="financial-divider"></div>
+      <p class="financial-desc">Stay informed with what's happening in today's market and what it means for you. From co-op board package prep to first-time buyer programs, our advisors break it all down in plain language.</p>
+      <button class="financial-btn">Talk to an Advisor</button>
+    </div>
+    <div class="financial-features">
+      <div class="financial-feature">
+        <span class="feature-num">01</span>
+        <div>
+          <p class="feature-title">First-Time Buyer Programs</p>
+          <p class="feature-desc">Access grants, down payment assistance, and FHA loans tailored for buyers entering the market for the first time.</p>
+        </div>
+      </div>
+      <div class="financial-feature">
+        <span class="feature-num">02</span>
+        <div>
+          <p class="feature-title">Co-op Financing</p>
+          <p class="feature-desc">Navigate board approvals and co-op-specific lending with our vetted network of experienced co-op lenders.</p>
+        </div>
+      </div>
+      <div class="financial-feature">
+        <span class="feature-num">03</span>
+        <div>
+          <p class="feature-title">Cash Offer Program</p>
+          <p class="feature-desc">Receive a fast, fair cash offer for your home with no open houses, no contingencies, and no surprises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-img-wrap">
+    <div class="about-gem-deco"></div>
+    <div class="about-img-overlay">
+      <p class="about-img-quote">"Whether it's an emergency, an upgrade, or your next chapter — we've got you."</p>
+      <p class="about-img-attr">Sapphire Homes</p>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-eyebrow">About Us</p>
+    <h2 class="section-title">A different kind of <em>real estate team</em></h2>
+    <div style="width:36px;height:1px;background:var(--gray-400);margin:1.65rem 0;"></div>
+    <p class="about-text">Sapphire Homes was built around one belief: real estate doesn't have to be complicated. We cut through the noise to give buyers, sellers, and investors a clear path forward — no jargon, no pressure, just honest guidance.</p>
+    <p class="about-text">From co-ops to single-family homes and luxury properties, we cover the full spectrum of the New York metro market — with video tours that let you experience every home before you step inside.</p>
+    <div class="about-values">
+      <div class="about-value"><p class="about-value-title">Clarity</p><p class="about-value-text">Plain language at every step of the process.</p></div>
+      <div class="about-value"><p class="about-value-title">Speed</p><p class="about-value-text">Fast cash offers when time is of the essence.</p></div>
+      <div class="about-value"><p class="about-value-title">Access</p><p class="about-value-text">Video tours, co-ops, and off-market listings.</p></div>
+      <div class="about-value"><p class="about-value-title">Results</p><p class="about-value-text">Maximum net profit for sellers, every time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <p class="section-eyebrow">Contact Us</p>
+    <h2 class="section-title">Let's talk about <em>your move</em></h2>
+    <p class="contact-desc">Buying, selling, investing, or just exploring your options — reach out and we'll get back to you within 24 hours. No pressure, no obligation.</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field"><input type="text" placeholder="First Name"></div>
+        <div class="form-field"><input type="text" placeholder="Last Name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><input type="email" placeholder="Email Address"></div>
+        <div class="form-field"><input type="tel" placeholder="Phone Number"></div>
+      </div>
+      <div class="form-row full" style="background:var(--gray-200);">
+        <div class="form-field">
+          <select>
+            <option value="" disabled selected>I'm looking to…</option>
+            <option>Buy a home</option>
+            <option>Sell my home</option>
+            <option>Get a cash offer</option>
+            <option>Invest in property</option>
+            <option>Learn about financing</option>
+            <option>Watch video tours</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full" style="background:var(--gray-200);">
+        <div class="form-field"><textarea placeholder="Tell us about your situation…"></textarea></div>
+      </div>
+      <div class="form-submit"><button type="submit">Send Message</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo-wrap">
+    <div class="footer-gem"></div>
+    <span class="footer-logo">Sapphire Homes</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#tours">Video Tours</a></li>
+    <li><a href="#financial">Loans & More</a></li>
+    <li><a href="#services">Cash Offers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Sapphire Homes. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+```
+
